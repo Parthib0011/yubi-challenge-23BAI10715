@@ -2,21 +2,34 @@
 
 Multi-agent portfolio management platform for 50 client accounts over 504 trading days (2 years), where an LLM-free, deterministic, fail-closed **Compliance Gate** makes unsuitable trades and active hard-limit breaches structurally impossible.
 
-## Quickstart (Single Run Command)
+## Quickstart (Primary Run Command)
+
+Inside the Python 3.12 virtual environment (`.venv`):
 
 ```bash
-make run
+python -m pms run --profile sample
 ```
 
-This builds the pinned `python:3.12.7-slim-bookworm` Docker container, runs the full 50-account × 504-day simulation (`--profile sample`), verifies ledger conservation and hash-chained audit integrity, and writes `results/summary.json`, `results/per_client.csv`, `results/audit.jsonl`, and the self-contained `results/report.html`.
+On Windows PowerShell, you can also run the provided launcher (which creates/activates `.venv` if needed and runs the command above):
 
-For local development inside `.venv`:
-
-```bash
-make venv && make install
-make lint type test
-make run-local stress ablation bench report wordcount
+```powershell
+.\run.ps1
 ```
+
+This executes the full 50-account × 504-day simulation (`--profile sample`), verifies ledger conservation and hash-chained audit integrity, and writes `results/summary.json`, `results/per_client.csv`, `results/audit.jsonl`, and the self-contained `results/report.html`.
+
+### Additional Targets (`Makefile` & `Dockerfile`)
+
+- **Evaluator Docker build/run** (`Dockerfile` pinned to `python:3.12.7-slim-bookworm`, running `python -m pms run --profile sample`):
+  ```bash
+  make run
+  ```
+- **Local `Makefile` convenience targets**:
+  ```bash
+  make venv && make install
+  make lint type test
+  make run-local stress ablation bench report wordcount
+  ```
 
 ## Architecture & Execution Flow
 
