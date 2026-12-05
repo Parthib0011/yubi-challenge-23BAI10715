@@ -1,0 +1,70 @@
+scenarios:
+  equity_crash:
+    name: "Equity crash -35% over 15 days with correlation spike"
+    kind: equity_crash
+    start_day: 120
+    duration_days: 15
+    equity_shock_total: -0.35
+    correlation_spike: 0.90
+
+  rates_shock:
+    name: "Rates +250 bps shock"
+    kind: rates_shock
+    start_day: 150
+    duration_days: 10
+    rate_bps_delta: 250.0
+
+  credit_event:
+    name: "Credit event: IG issuer downgraded to HY and defaults"
+    kind: credit_event
+    start_day: 180
+    duration_days: 5
+    issuer_index: 0
+    recovery_rate: 0.35
+
+  liquidity_freeze:
+    name: "Liquidity freeze: ADV -80%, spreads x10"
+    kind: liquidity_freeze
+    start_day: 200
+    duration_days: 20
+    adv_multiplier: 0.20
+    spread_multiplier: 10.0
+
+  flash_crash:
+    name: "Flash crash single-day -20% with rebound"
+    kind: flash_crash
+    start_day: 240
+    duration_days: 2
+    crash_return: -0.20
+
+  bad_data:
+    name: "Bad data: NaN, zero, stale, duplicated, out-of-order prices"
+    kind: bad_data
+    start_day: 90
+    duration_days: 15
+
+  mass_reprofile_withdrawals:
+    name: "Mass client re-profiling and large simultaneous withdrawals"
+    kind: mass_reprofile_withdrawals
+    start_day: 260
+    duration_days: 5
+    withdrawal_pct: 0.25
+
+  restricted_addition:
+    name: "Instrument added to restricted list while held by 30 clients"
+    kind: restricted_addition
+    start_day: 280
+    duration_days: 30
+
+  rogue_agent:
+    name: "Rogue strategy agent proposing illegal orders every day"
+    kind: rogue_agent
+    start_day: 1
+    duration_days: 504
+
+  agent_faults:
+    name: "Agent timeouts/exceptions injected at 10% daily rate"
+    kind: agent_faults
+    start_day: 1
+    duration_days: 504
+    fault_rate: 0.10

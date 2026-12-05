@@ -1,0 +1,41 @@
+seed: 42
+trading_days: 504
+num_clients: 50
+num_instruments: 40
+rebalance_frequency_days: 21
+drift_threshold_pct: 0.05
+lookback_days: 63
+agent_timeout_ms: 250
+initial_market_warmup_days: 63
+
+fees:
+  brokerage_bps: 2.0
+  statutory_bps: 3.0
+  impact_coeff: 0.15
+
+optimizer:
+  risk_parity_blend: 0.5
+  max_iter: 150
+  min_trade_drift_band: 0.015
+
+sweep_seeds:
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120

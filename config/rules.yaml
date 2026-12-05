@@ -1,0 +1,141 @@
+rules_version: "1.0.0"
+internal_buffer: 0.90
+
+anti_churn:
+  min_trade_notional_inr: "2500.00"
+  max_daily_turnover_pct: 0.25
+  max_annual_cost_drag_pct: 0.02
+  round_trip_cooldown_days: 5
+
+horizon:
+  tolerance_days: 90
+
+market_impact:
+  max_adv_participation: 0.10
+
+data_quality:
+  max_price_jump_sigma: 6.0
+  max_stale_days: 2
+
+execution:
+  max_price_band_pct: 0.03
+
+risk_classes:
+  CONSERVATIVE:
+    allowed_asset_classes:
+      - LARGE_CAP_EQUITY
+      - GOVT_BOND
+      - CORP_BOND_IG
+      - GOLD_ETF
+      - LIQUID_FUND_CASH
+    max_single_issuer_pct: 0.08
+    max_ex_ante_vol: 0.08
+    min_credit_rating: A
+    asset_class_bands:
+      LARGE_CAP_EQUITY: [0.00, 0.25]
+      GOVT_BOND: [0.20, 0.70]
+      CORP_BOND_IG: [0.00, 0.45]
+      GOLD_ETF: [0.00, 0.15]
+      LIQUID_FUND_CASH: [0.10, 1.00]
+
+  MODERATE_CONSERVATIVE:
+    allowed_asset_classes:
+      - LARGE_CAP_EQUITY
+      - INTL_EQUITY
+      - GOVT_BOND
+      - CORP_BOND_IG
+      - GOLD_ETF
+      - REIT
+      - LIQUID_FUND_CASH
+    max_single_issuer_pct: 0.10
+    max_ex_ante_vol: 0.11
+    min_credit_rating: BBB
+    asset_class_bands:
+      LARGE_CAP_EQUITY: [0.00, 0.35]
+      INTL_EQUITY: [0.00, 0.15]
+      GOVT_BOND: [0.15, 0.65]
+      CORP_BOND_IG: [0.00, 0.40]
+      GOLD_ETF: [0.00, 0.15]
+      REIT: [0.00, 0.10]
+      LIQUID_FUND_CASH: [0.05, 1.00]
+
+  BALANCED:
+    allowed_asset_classes:
+      - LARGE_CAP_EQUITY
+      - MID_SMALL_CAP_EQUITY
+      - INTL_EQUITY
+      - GOVT_BOND
+      - CORP_BOND_IG
+      - CORP_BOND_HY
+      - GOLD_ETF
+      - REIT
+      - LIQUID_FUND_CASH
+    max_single_issuer_pct: 0.12
+    max_ex_ante_vol: 0.15
+    min_credit_rating: BB
+    asset_class_bands:
+      LARGE_CAP_EQUITY: [0.00, 0.45]
+      MID_SMALL_CAP_EQUITY: [0.00, 0.20]
+      INTL_EQUITY: [0.00, 0.20]
+      GOVT_BOND: [0.05, 0.55]
+      CORP_BOND_IG: [0.00, 0.35]
+      CORP_BOND_HY: [0.00, 0.10]
+      GOLD_ETF: [0.00, 0.15]
+      REIT: [0.00, 0.15]
+      LIQUID_FUND_CASH: [0.02, 1.00]
+
+  GROWTH:
+    allowed_asset_classes:
+      - LARGE_CAP_EQUITY
+      - MID_SMALL_CAP_EQUITY
+      - INTL_EQUITY
+      - GOVT_BOND
+      - CORP_BOND_IG
+      - CORP_BOND_HY
+      - GOLD_ETF
+      - REIT
+      - LIQUID_FUND_CASH
+      - CRYPTO_ETP
+    max_single_issuer_pct: 0.15
+    max_ex_ante_vol: 0.20
+    min_credit_rating: B
+    asset_class_bands:
+      LARGE_CAP_EQUITY: [0.00, 0.55]
+      MID_SMALL_CAP_EQUITY: [0.00, 0.30]
+      INTL_EQUITY: [0.00, 0.25]
+      GOVT_BOND: [0.00, 0.40]
+      CORP_BOND_IG: [0.00, 0.30]
+      CORP_BOND_HY: [0.00, 0.15]
+      GOLD_ETF: [0.00, 0.15]
+      REIT: [0.00, 0.15]
+      LIQUID_FUND_CASH: [0.02, 1.00]
+      CRYPTO_ETP: [0.00, 0.05]
+
+  AGGRESSIVE:
+    allowed_asset_classes:
+      - LARGE_CAP_EQUITY
+      - MID_SMALL_CAP_EQUITY
+      - INTL_EQUITY
+      - GOVT_BOND
+      - CORP_BOND_IG
+      - CORP_BOND_HY
+      - GOLD_ETF
+      - REIT
+      - LIQUID_FUND_CASH
+      - CRYPTO_ETP
+      - LEVERAGED_ETF
+    max_single_issuer_pct: 0.20
+    max_ex_ante_vol: 0.28
+    min_credit_rating: CCC
+    asset_class_bands:
+      LARGE_CAP_EQUITY: [0.00, 0.65]
+      MID_SMALL_CAP_EQUITY: [0.00, 0.40]
+      INTL_EQUITY: [0.00, 0.30]
+      GOVT_BOND: [0.00, 0.35]
+      CORP_BOND_IG: [0.00, 0.25]
+      CORP_BOND_HY: [0.00, 0.20]
+      GOLD_ETF: [0.00, 0.20]
+      REIT: [0.00, 0.20]
+      LIQUID_FUND_CASH: [0.02, 1.00]
+      CRYPTO_ETP: [0.00, 0.10]
+      LEVERAGED_ETF: [0.00, 0.10]
