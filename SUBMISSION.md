@@ -1,8 +1,8 @@
 # Problem 5 - Autonomous Portfolio Management System
 
-- **Candidate Name**: `<FILL>`
-- **Institution & Roll Identifier**: `<FILL>`
-- **GitHub Repository Link**: `<FILL>`
+- **Candidate Name**: `Parthib Datta Muhuri`
+- **Institution & Roll Identifier**: `VIT Bhopal University ,23BAI10715`
+- **GitHub Repository Link**: `https://github.com/Parthib0011/yubi-challenge-23BAI10715.git`
 - **Target Commit Hash**: `<FILL>`
 
 ## 1. Problem Definition
